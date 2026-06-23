@@ -1,0 +1,67 @@
+<div class="add-employee-modal">
+  @if (employee) {
+    <h2>Edit Employee</h2>
+  } @else {
+    <h2>Add Employee</h2>
+  }
+
+  <form (submit)="saveEmployee($event)">
+    <label>
+      Name
+
+      <input type="text" [formField]="employeeForm.name" />
+    </label>
+
+    @if (employeeForm.name().touched()) {
+      @for (error of employeeForm.name().errors(); track error) {
+        <p>{{ error.message }}</p>
+      }
+    }
+
+    <label>
+      Email
+
+      <input type="email" [formField]="employeeForm.email" />
+    </label>
+
+    @if (employeeForm.email().touched()) {
+      @for (error of employeeForm.email().errors(); track error) {
+        <p>{{ error.message }}</p>
+      }
+    }
+
+    <label>
+      Phone
+
+      <input type="text" [formField]="employeeForm.phone" />
+    </label>
+
+    <label>
+      Department
+
+      <input type="text" [formField]="employeeForm.department" />
+    </label>
+
+    <label>
+      Designation
+
+      <input type="text" [formField]="employeeForm.designation" />
+    </label>
+
+    <label>
+      Joining Date
+
+      <input type="date" [formField]="employeeForm.joiningDate" />
+    </label>
+
+    <button type="submit">
+      @if (employee) {
+        Save Changes
+      } @else {
+        Add Employee
+      }
+    </button>
+
+    <button type="button" (click)="closeDialog()">Cancel</button>
+  </form>
+</div>
